@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IM Connect — The World in One Super App</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --card: #161616;
+    --card2: #1e1e1e;
+    --border: rgba(255,255,255,0.08);
+    --text: #f0ede6;
+    --text2: #a0998e;
+    --text3: #6b645c;
+    --gold: #c9a84c;
+    --gold2: #e8c97a;
+    --green: #2a9d5c;
+    --green2: #3dbd73;
+    --accent: #c9a84c;
+    --accent-glow: rgba(201,168,76,0.15);
+    --shadow: rgba(0,0,0,0.6);
+    --toggle-bg: #1e1e1e;
+    --toggle-knob: #c9a84c;
+    --hero-gradient: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 70%);
+    --stat-bg: #1a1a1a;
+    --stat-border: rgba(201,168,76,0.2);
+    --table-head: #1a1a1a;
+    --table-row-alt: rgba(255,255,255,0.02);
+    --pill-bg: rgba(201,168,76,0.1);
+    --pill-text: #c9a84c;
+    --section-line: rgba(201,168,76,0.3);
+    --nav-bg: rgba(10,10,10,0.92);
+    --icon-color: #c9a84c;
+  }
+
+  [data-theme="light"] {
+    --bg: #f5f2ec;
+    --bg2: #ede9e0;
+    --bg3: #e4e0d6;
+    --card: #ffffff;
+    --card2: #f9f7f2;
+    --border: rgba(0,0,0,0.08);
+    --text: #1a1710;
+    --text2: #5a5040;
+    --text3: #8a7e6a;
+    --gold: #8a6a20;
+    --gold2: #6b5018;
+    --green: #1a7a45;
+    --green2: #156038;
+    --accent: #8a6a20;
+    --accent-glow: rgba(138,106,32,0.1);
+    --shadow: rgba(0,0,0,0.12);
+    --toggle-bg: #e0dbd0;
+    --toggle-knob: #8a6a20;
+    --hero-gradient: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(138,106,32,0.08) 0%, transparent 70%);
+    --stat-bg: #f0ece2;
+    --stat-border: rgba(138,106,32,0.2);
+    --table-head: #f0ece2;
+    --table-row-alt: rgba(0,0,0,0.02);
+    --pill-bg: rgba(138,106,32,0.08);
+    --pill-text: #8a6a20;
+    --section-line: rgba(138,106,32,0.25);
+    --nav-bg: rgba(245,242,236,0.95);
+    --icon-color: #8a6a20;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.4s ease, color 0.4s ease;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.4s;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── THEME TOGGLE ── */
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .toggle-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text2);
+    transition: color 0.3s;
+    min-width: 36px;
+  }
+
+  .toggle-track {
+    width: 48px;
+    height: 26px;
+    background: var(--toggle-bg);
+    border-radius: 13px;
+    position: relative;
+    border: 1px solid var(--border);
+    transition: background 0.3s, border 0.3s;
+    cursor: pointer;
+  }
+
+  .toggle-track::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--toggle-knob);
+    top: 3px;
+    left: 4px;
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), background 0.3s;
+  }
+
+  [data-theme="light"] .toggle-track::after {
+    transform: translateX(22px);
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--pill-bg);
+    color: var(--pill-text);
+    border: 1px solid var(--stat-border);
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(42px, 6vw, 72px);
+    letter-spacing: 2px;
+    line-height: 0.95;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .section-title span { color: var(--accent); }
+
+  .section-sub {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text2);
+    max-width: 640px;
+    margin-bottom: 48px;
+  }
+
+  .section-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--section-line);
+    margin: 24px 0;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    padding-top: 60px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--hero-gradient);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(64px, 10vw, 130px);
+    letter-spacing: 3px;
+    line-height: 0.9;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .hero-title .gold { color: var(--gold); }
+
+  .hero-subtitle {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(18px, 3vw, 32px);
+    letter-spacing: 6px;
+    color: var(--text2);
+    margin-bottom: 32px;
+    padding: 12px 20px;
+    border: 1px solid var(--border);
+    display: inline-block;
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text2);
+    max-width: 560px;
+    margin-bottom: 48px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--accent);
+    color: #0a0a0a;
+    padding: 14px 32px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  [data-theme="light"] .hero-cta { color: #fff; }
+
+  .hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px var(--accent-glow);
+  }
+
+  /* ── STATS ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin: 56px 0;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .stat {
+    background: var(--stat-bg);
+    padding: 32px 24px;
+    text-align: center;
+    transition: background 0.3s;
+  }
+
+  .stat:hover { background: var(--card); }
+
+  .stat-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 52px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-top: 6px;
+  }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px 24px;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover {
+    border-color: var(--stat-border);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px var(--shadow);
+  }
+
+  .card-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 40px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text2);
+  }
+
+  /* ── ECOSYSTEM ── */
+  .ecosystem-hub {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-top: 40px;
+  }
+
+  .eco-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .eco-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--accent-glow), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .eco-item:hover::before { opacity: 1; }
+
+  .eco-item:hover {
+    border-color: var(--stat-border);
+    transform: scale(1.04);
+  }
+
+  .eco-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .eco-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .eco-desc {
+    font-size: 11px;
+    color: var(--text3);
+    line-height: 1.4;
+  }
+
+  /* ── PRICING ── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .price-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px 24px;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .price-card.featured {
+    border-color: var(--accent);
+    background: var(--card2);
+  }
+
+  .price-card.featured::before {
+    content: 'POPULAR';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: #0a0a0a;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 3px 12px;
+    border-radius: 2px;
+  }
+
+  [data-theme="light"] .price-card.featured::before { color: #fff; }
+
+  .price-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px var(--shadow);
+  }
+
+  .price-tier {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+
+  .price-amount {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 52px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .price-period {
+    font-size: 13px;
+    color: var(--text3);
+    margin-bottom: 24px;
+  }
+
+  .price-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .price-features li {
+    font-size: 13px;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .price-features li::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  /* ── TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 32px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .data-table th {
+    background: var(--table-head);
+    padding: 14px 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table td {
+    padding: 14px 20px;
+    font-size: 13px;
+    color: var(--text2);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .data-table tr:last-child td { border-bottom: none; }
+
+  .data-table tr:nth-child(even) td { background: var(--table-row-alt); }
+
+  .data-table tr:hover td { background: var(--accent-glow); }
+
+  .data-table td.highlight {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .data-table td.im-row {
+    color: var(--text);
+    font-weight: 600;
+    background: rgba(201,168,76,0.06);
+  }
+
+  [data-theme="light"] .data-table td.im-row {
+    background: rgba(138,106,32,0.05);
+  }
+
+  /* ── PROBLEM/SOLUTION ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .problem-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px 24px;
+    border-left: 3px solid #c0392b;
+  }
+
+  .solution-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px 24px;
+    border-left: 3px solid var(--green);
+  }
+
+  .ps-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .problem-card .ps-title { color: #c0392b; }
+  .solution-card .ps-title { color: var(--green2); }
+
+  .ps-item {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ps-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .ps-item-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .ps-item-desc {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+
+  /* ── EARN GRID ── */
+  .earn-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .earn-card {
+    padding: 32px 24px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .earn-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px var(--shadow);
+  }
+
+  .earn-card.engage { background: linear-gradient(135deg, #0d2340 0%, #0a0a0a 100%); border-color: #1e3a5f; }
+  .earn-card.earn { background: linear-gradient(135deg, #0d2d1e 0%, #0a0a0a 100%); border-color: #1a4a30; }
+  .earn-card.redeem { background: linear-gradient(135deg, #2d1a00 0%, #0a0a0a 100%); border-color: #4a3010; }
+
+  [data-theme="light"] .earn-card.engage { background: linear-gradient(135deg, #e8f0fb 0%, #f5f2ec 100%); border-color: #b8d0f0; }
+  [data-theme="light"] .earn-card.earn { background: linear-gradient(135deg, #e8f5ee 0%, #f5f2ec 100%); border-color: #b0dfc0; }
+  [data-theme="light"] .earn-card.redeem { background: linear-gradient(135deg, #fef5e0 0%, #f5f2ec 100%); border-color: #dfc890; }
+
+  .earn-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 64px;
+    letter-spacing: 2px;
+    opacity: 0.08;
+    position: absolute;
+    top: 8px;
+    right: 16px;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  [data-theme="light"] .earn-num { opacity: 0.06; }
+
+  .earn-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .engage .earn-tag { color: #6ab0ff; }
+  .earn-card.earn .earn-tag { color: var(--green2); }
+  .redeem .earn-tag { color: var(--gold2); }
+
+  [data-theme="light"] .engage .earn-tag { color: #2a60b0; }
+  [data-theme="light"] .earn-card.earn .earn-tag { color: #1a7a45; }
+  [data-theme="light"] .redeem .earn-tag { color: #8a6a20; }
+
+  .earn-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .earn-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .earn-list li {
+    font-size: 12px;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .earn-list li::before {
+    content: '•';
+    font-size: 16px;
+    opacity: 0.4;
+  }
+
+  .earn-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    font-style: italic;
+    font-weight: 600;
+    opacity: 0.6;
+    color: var(--text);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    margin-top: 40px;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 36px 32px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+
+  .timeline-year {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .timeline-event {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .timeline-desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+
+  /* ── INVESTMENT ── */
+  .invest-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .invest-left {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+  }
+
+  .invest-right {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .milestone-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-color 0.3s;
+  }
+
+  .milestone-card:hover { border-color: var(--stat-border); }
+
+  .milestone-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .milestone-value {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--accent);
+  }
+
+  .use-of-funds {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .fund-item {
+    background: var(--bg2);
+    border-radius: 4px;
+    padding: 16px;
+    border: 1px solid var(--border);
+  }
+
+  .fund-pct {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 36px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .fund-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 4px 0 2px;
+  }
+
+  .fund-desc {
+    font-size: 11px;
+    color: var(--text3);
+    line-height: 1.4;
+  }
+
+  /* ── QUOTE ── */
+  .quote-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    padding: 32px 36px;
+    margin: 40px 0;
+  }
+
+  .quote-text {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+
+  .quote-author {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 48px 40px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 48px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .footer-tagline {
+    font-size: 13px;
+    color: var(--text2);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 32px;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+    color: var(--text3);
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  .footer-contact {
+    font-size: 13px;
+    color: var(--text2);
+  }
+
+  .footer-contact a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .section { padding: 60px 20px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .earn-grid { grid-template-columns: 1fr; }
+    .invest-grid { grid-template-columns: 1fr; }
+    .ecosystem-hub { grid-template-columns: repeat(3, 1fr); }
+    .hero-inner { padding: 0 20px; }
+    .footer-links { flex-wrap: wrap; gap: 16px; }
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    nav { display: none; }
+    .section { opacity: 1; transform: none; }
+    body { background: white; color: black; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">IM</div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#ecosystem">Ecosystem</a></li>
+    <li><a href="#revenue">Revenue</a></li>
+    <li><a href="#traction">Traction</a></li>
+    <li><a href="#invest">Invest</a></li>
+  </ul>
+  <div class="theme-toggle" onclick="toggleTheme()">
+    <span class="toggle-label" id="theme-label">DARK</span>
+    <div class="toggle-track"></div>
+    <span style="font-size:14px;" id="theme-icon">🌙</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">The Arithmetic of a Trillion Dollar Company</div>
+    <h1 class="hero-title">
+      IM<br><span class="gold">CONNECT</span>
+    </h1>
+    <div class="hero-subtitle">THE WORLD IN ONE SUPER APP</div>
+    <p class="hero-desc">Turning Digital Actions Into Real-World Value. The world's next $915B opportunity is a single app that does everything — and no one has built it yet.</p>
+    <a href="#problem" class="hero-cta">Explore the Opportunity →</a>
+
+    <div class="stats-grid">
+      <div class="stat">
+        <span class="stat-num">25K+</span>
+        <div class="stat-label">Downloads</div>
+      </div>
+      <div class="stat">
+        <span class="stat-num">$75K+</span>
+        <div class="stat-label">Revenue Earned</div>
+      </div>
+      <div class="stat">
+        <span class="stat-num">168+</span>
+        <div class="stat-label">Countries Active</div>
+      </div>
+      <div class="stat">
+        <span class="stat-num">$0</span>
+        <div class="stat-label">VC Raised</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" class="section">
+  <div class="section-tag">↗ The Problem</div>
+  <h2 class="section-title">Trillion $+ <span>Extraction</span> Machine</h2>
+  <div class="section-divider"></div>
+  <div class="two-col">
+    <div class="problem-card">
+      <div class="ps-title">🔴 User Crisis</div>
+      <div class="ps-item">
+        <div class="ps-item-title">50+ Apps. Zero Cohesion.</div>
+        <div class="ps-item-desc">Users juggle 50+ apps daily. Fractured attention, digital burnout, zero unification.</div>
+      </div>
+      <div class="ps-item">
+        <div class="ps-item-title">Users Generate Billions. Receive Nothing.</div>
+        <div class="ps-item-desc">Every scroll, share, and referral creates billions in ad revenue for Big Tech. The user gets nothing back.</div>
+      </div>
+      <div class="ps-item">
+        <div class="ps-item-title">Time Is Money. It Is Never Returned.</div>
+        <div class="ps-item-desc">$430B of user attention is monetized annually. The people generating that value see none of it.</div>
+      </div>
+    </div>
+    <div class="problem-card" style="border-left-color: #e67e22;">
+      <div class="ps-title" style="color:#e67e22;">🟠 Merchant Crisis</div>
+      <div class="ps-item">
+        <div class="ps-item-title">CAC Rising 30%+ Every Year.</div>
+        <div class="ps-item-desc">Customer acquisition costs are climbing with no ceiling. ROI is shrinking as attention scatters.</div>
+      </div>
+      <div class="ps-item">
+        <div class="ps-item-title">Loyalty Is Broken Across 20 Platforms.</div>
+        <div class="ps-item-desc">Merchants have no unified customer presence. Retention is impossible when every app is a silo.</div>
+      </div>
+      <div class="ps-item">
+        <div class="ps-item-title">No Retention Engine Exists at Scale.</div>
+        <div class="ps-item-desc">No connected ecosystem that follows and rewards the customer through their entire day.</div>
+      </div>
+    </div>
+  </div>
+  <div class="quote-block" style="margin-top:32px;">
+    <div class="quote-text">"No platform has built the translation layer between digital engagement and real-world purchasing power. Every platform monetizes user actions — none reward them back."</div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution" class="section">
+  <div class="section-tag">✓ The Solution</div>
+  <h2 class="section-title">One Super App.<br><span>Every Need.</span> Every Action Rewarded.</h2>
+  <div class="section-divider"></div>
+  <p class="section-sub">IM Connect replaces app clutter with one intelligent platform designed to organize digital life. Every vertical is integrated, every action is rewarded, and every user experience is unified under a single ecosystem.</p>
+
+  <div class="earn-grid">
+    <div class="earn-card engage">
+      <div class="earn-num">1</div>
+      <div class="earn-tag">Engage</div>
+      <div class="earn-title">Digital Asset Capture</div>
+      <ul class="earn-list">
+        <li>Post, refer & interact socially</li>
+        <li>Browse via IM Store & IM Explore</li>
+        <li>Watch — IM Films, IM News</li>
+        <li>Use Cabs, Eats, Bookings</li>
+      </ul>
+      <div class="earn-footer">Every action has value. We capture it.</div>
+    </div>
+    <div class="earn-card earn">
+      <div class="earn-num">2</div>
+      <div class="earn-tag">Earn</div>
+      <div class="earn-title">IM Coins — The Translation Layer</div>
+      <ul class="earn-list">
+        <li>Referral Bonus — viral engine</li>
+        <li>Watch2Earn — viewing rewards</li>
+        <li>Star Earnings — content quality</li>
+        <li>TimeBucks — time-on-platform</li>
+      </ul>
+      <div class="earn-footer">No competitor has built this layer.</div>
+    </div>
+    <div class="earn-card redeem">
+      <div class="earn-num">3</div>
+      <div class="earn-tag">Redeem</div>
+      <div class="earn-title">Real-World Purchasing Power</div>
+      <ul class="earn-list">
+        <li>Groceries & daily essentials</li>
+        <li>Mobile & utility bill payments</li>
+        <li>Flights, hotels & travel</li>
+        <li>Shopping & lifestyle purchases</li>
+      </ul>
+      <div class="earn-footer">Digital actions pay real bills.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section id="ecosystem" class="section">
+  <div class="section-tag">⬡ The Ecosystem</div>
+  <h2 class="section-title">10 Verticals.<br><span>One Gateway.</span></h2>
+  <div class="section-divider"></div>
+
+  <div class="ecosystem-hub">
+    <div class="eco-item">
+      <span class="eco-icon">💼</span>
+      <div class="eco-name">IM Jobs</div>
+      <div class="eco-desc">Recruitment & job searching</div>
+    </div>
+    <div class="eco-item">
+      <span class="eco-icon">🛍️</span>
+      <div class="eco-name">IM Store</div>
+      <div class="eco-desc">Custom e-commerce storefronts</div>
+    </div>
+    <div class="eco-item">
+      <span class="eco-icon">🎬</span>
+      <div class="eco-name">IM Films</div>
+      <div class="eco-desc">Movie and series streaming</div>
+    </div>
+    <div class="eco-item">
+      <span class="eco-icon">✈️</span>
+      <div class="eco-name">IM Bookings</div>
+      <div class="eco-desc">Flight & hotel reservations</div>
+    </div>
+    <div class="eco-item">
+      <span class="eco-icon">🍽️</span>
+      <div class="eco-name">IM Eats</div>
+      <div class="eco-desc">Restaurant aggregation & ordering</div>
+    </div>
+    <div class="eco-item">
+      <span class="eco-icon">🚗</span>
+      <div class="eco-name">IM Cabs</div>
+      <div class="eco-desc">Ride-hailing service</div>
+    </div>
+    <div class="eco-item">
+      <span class="eco-icon">🌐</span>
+      <div class="eco-name">IM Browser</div>
+      <div class="eco-desc">Dedicated web browsing</div>
+    </div>
+    <div class="eco-item">
+      <span class="eco-icon">📰</span>
+      <div class="eco-name">IM News</div>
+      <div class="eco-desc">Global publishing for news agencies</div>
+    </div>
+    <div class="eco-item">
+      <span class="eco-icon">📢</span>
+      <div class="eco-name">IM Ads</div>
+      <div class="eco-desc">Brand promotion network</div>
+    </div>
+    <div class="eco-item">
+      <span class="eco-icon">🤝</span>
+      <div class="eco-name">IM Charity</div>
+      <div class="eco-desc">10% of all subscription revenue</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVENUE -->
+<section id="revenue" class="section">
+  <div class="section-tag">$ Revenue Model</div>
+  <h2 class="section-title">Multi-Stream<br><span>Revenue Engine</span></h2>
+  <div class="section-divider"></div>
+  <p class="section-sub">IM Connect generates revenue across four distinct streams, creating a resilient and compounding business model that scales with every new user and merchant added.</p>
+
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-tier">Starter</div>
+      <div class="price-amount">$49</div>
+      <div class="price-period">per year — Business</div>
+      <ul class="price-features">
+        <li>1 Ad post</li>
+        <li>2 Job posts / week</li>
+        <li>2 Articles / year</li>
+        <li>Full platform access</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <div class="price-tier">Pro</div>
+      <div class="price-amount">$99</div>
+      <div class="price-period">per year — Business</div>
+      <ul class="price-features">
+        <li>5 Ads / year</li>
+        <li>3 Job posts / week</li>
+        <li>4 Articles / year</li>
+        <li>Priority visibility</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">Elite</div>
+      <div class="price-amount">$199</div>
+      <div class="price-period">per year — Business</div>
+      <ul class="price-features">
+        <li>10 Ads / year</li>
+        <li>Unlimited job posts</li>
+        <li>6 Articles / year</li>
+        <li>Full analytics suite</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stats-grid" style="margin-top:24px;">
+    <div class="stat">
+      <span class="stat-num" style="font-size:28px;">₹499-India/$10-Global</span>
+      <div class="stat-label">Standard User Account-Annual limited time offer</div>
+    </div>
+    <div class="stat">
+      <span class="stat-num" style="font-size:28px;">0.25–5%</span>
+      <div class="stat-label">Transaction Commissions</div>
+    </div>
+    <div class="stat">
+      <span class="stat-num" style="font-size:28px;">$1/day</span>
+      <div class="stat-label">Digital Real Estate Rentals</div>
+    </div>
+    <div class="stat">
+      <span class="stat-num" style="font-size:28px;">AI-Powered</span>
+      <div class="stat-label">IM Ads Targeting Platform</div>
+    </div>
+    </div>
+<p>
+  Global tiers: 
+  <span style="color: #cd7f32; font-weight: bold;">Bronze $15</span> | 
+  <span style="color: #a8a9ad; font-weight: bold;">Silver $45</span> | 
+  <span style="color: #ffd700; font-weight: bold;">Gold $75</span> | 
+  <span style="color: #e5e4e2; font-weight: bold;">Platinum $100</span>
+</p>
+  </div>
+</section>
+
+<!-- COMPETITIVE -->
+<section id="competitive" class="section">
+  <div class="section-tag">⚔ Competitive Landscape</div>
+  <h2 class="section-title">Only Platform With<br><span>Engagement Currency</span></h2>
+  <div class="section-divider"></div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Platform</th>
+        <th>Geography</th>
+        <th>Services</th>
+        <th>User Rewards</th>
+        <th>Creator Economy</th>
+        <th>Social Impact</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Meta</strong></td>
+        <td>Global</td>
+        <td>Social + Communication</td>
+        <td style="color:#c0392b;">None</td>
+        <td>Limited</td>
+        <td style="color:#c0392b;">None</td>
+      </tr>
+      <tr>
+        <td><strong>WeChat</strong></td>
+        <td>China only</td>
+        <td>Social + Payments</td>
+        <td style="color:#c0392b;">None</td>
+        <td style="color:#c0392b;">None</td>
+        <td style="color:#c0392b;">None</td>
+      </tr>
+      <tr>
+        <td><strong>Grab</strong></td>
+        <td>SE Asia</td>
+        <td>Mobility + Delivery</td>
+        <td>Limited Points</td>
+        <td style="color:#c0392b;">None</td>
+        <td style="color:#c0392b;">None</td>
+      </tr>
+      <tr>
+        <td><strong>Careem</strong></td>
+        <td>MENA</td>
+        <td>Mobility only</td>
+        <td style="color:#c0392b;">None</td>
+        <td style="color:#c0392b;">None</td>
+        <td style="color:#c0392b;">None</td>
+      </tr>
+      <tr>
+        <td><strong>Talabat</strong></td>
+        <td>MENA</td>
+        <td>Food only</td>
+        <td style="color:#c0392b;">None</td>
+        <td style="color:#c0392b;">None</td>
+        <td style="color:#c0392b;">None</td>
+      </tr>
+      <tr>
+        <td class="im-row"><strong>✦ IM Connect</strong></td>
+        <td class="im-row highlight">168+ Countries</td>
+        <td class="im-row highlight">Full Ecosystem</td>
+        <td class="im-row highlight">IM Coins Currency</td>
+        <td class="im-row highlight">IM Films + Star Earning</td>
+        <td class="im-row highlight">10% to IM Charity</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- TRACTION -->
+<section id="traction" class="section">
+  <div class="section-tag">📈 Traction</div>
+  <h2 class="section-title">Built to $75K Revenue.<br><span>Zero VC.</span> Phase 1 Validated.</h2>
+  <div class="section-divider"></div>
+
+  <div class="cards-grid" style="grid-template-columns: repeat(3,1fr);">
+    <div class="card">
+      <div class="card-num">25K+</div>
+      <div class="card-title">Total Downloads</div>
+      <div class="card-desc">Phase 1 prototype. Product-market fit confirmed with real paying users.</div>
+    </div>
+    <div class="card">
+      <div class="card-num">60%</div>
+      <div class="card-title">Conversion Rate</div>
+      <div class="card-desc">Downloads converting to active users — a signal of strong product pull.</div>
+    </div>
+    <div class="card">
+      <div class="card-num">168+</div>
+      <div class="card-title">Countries Live</div>
+      <div class="card-desc">Global reach from day one, entirely through viral organic growth.</div>
+    </div>
+    <div class="card">
+      <div class="card-num">$0</div>
+      <div class="card-title">Paid Advertising</div>
+      <div class="card-desc">100% pure viral growth. Zero spend on paid acquisition to date.</div>
+    </div>
+    <div class="card">
+      <div class="card-num">$75K+</div>
+      <div class="card-title">Revenue Earned</div>
+      <div class="card-desc">From subscriptions and travel bookings. Self-funded R&D phase.</div>
+    </div>
+    <div class="card">
+      <div class="card-num">10%</div>
+      <div class="card-title">IM Charity</div>
+      <div class="card-desc">All revenue donates 10% to charity, tracked live in-app. No donation required — ever.</div>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <div class="quote-text">"We built a parallel world, gave it an economy, and created a currency that mints there and spends here in the real world."</div>
+    <div class="quote-author">Dalson Zacharia Samuel — Founder, IM Branding Inc.</div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" class="section">
+  <div class="section-tag">🕐 Global Footprint</div>
+  <h2 class="section-title">Timeline of<br><span>Global Influence</span></h2>
+  <div class="section-divider"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;">
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2020</div>
+        <div class="timeline-event">Featured in Forbes India</div>
+        <div class="timeline-desc">Recognised for the vision to become the company of the 21st century.
+          <br><a href="https://www.forbesindia.com/article/brand-connect/im-branding-aims-to-be-the-company-of-21st-century-says-ceo-dalson-samuel/59527/1" target="_blank" style="color:#e8a020;font-weight:bold;text-decoration:none;">📰 Read on Forbes India →</a>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2022</div>
+        <div class="timeline-event">Launched via ANI News</div>
+        <div class="timeline-desc">Officially introduced as the super-app for the future of networking.
+          <br><a href="https://www.aninews.in/news/business/business/im-branding-launches-im-connect-the-super-app-for-the-future-of-21st-century-networking20220316181314/?amp=1" target="_blank" style="color:#e8a020;font-weight:bold;text-decoration:none;">📺 Read on ANI News →</a>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2023</div>
+        <div class="timeline-event">London Tech Week</div>
+        <div class="timeline-desc">First major international stage appearance.</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-event">Global Fintech Circuit</div>
+        <div class="timeline-desc">
+          <a href="https://www.instagram.com/reel/C4BhdsVSXy6/?igsh=MTM3b3Bva2cxdTRibQ==" target="_blank" style="color:#e8a020;font-weight:bold;text-decoration:none;">🇶🇦 Qatar Web Summit</a> · 
+          Global Fintech Festival · 
+          <a href="https://youtube.com/shorts/J1u-_oz3sXk?si=Se212OeSBM2fsXig" target="_blank" style="color:#e8a020;font-weight:bold;text-decoration:none;">🇭🇰 Hong Kong Fintech Week</a> · 
+          Singapore Fintech Festival · 
+          <a href="https://youtube.com/shorts/JP0QdZJrfkQ?si=FlPyFfupC2I7sXq9" target="_blank" style="color:#e8a020;font-weight:bold;text-decoration:none;">🇮🇳 Bengaluru Tech Summit</a>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-event">Fintech Fusion India & GFF</div>
+        <div class="timeline-desc">
+          Sponsored by UK Govt · Global Fintech Festival 2025 · 
+          <a href="https://youtube.com/shorts/s9e2jqJm_Cc?si=cuFlRA2ToVl5940S" target="_blank" style="color:#e8a020;font-weight:bold;text-decoration:none;">🎬 Fintech Fusion India</a> · 
+          <a href="https://theentrepreneurstory.com/featured/the-madprenuer-a-new-breed-of-visionary-entrepreneur/" target="_blank" style="color:#e8a020;font-weight:bold;text-decoration:none;">📖 The Entrepreneur Story</a>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2026</div>
+        <div class="timeline-event">World Economic Forum Member</div>
+        <div class="timeline-desc">Global credibility from day one. Wherever finance is debated, IM Connect is present.</div>
+      </div>
+  </div>
+
+</section>
+<!-- FOUNDER -->
+<section id="founder" class="section">
+  <div class="section-tag">👤 Founder & Vision</div>
+  <h2 class="section-title">Dalson Zacharia<br><span>Samuel</span></h2>
+  <div class="section-divider"></div>
+
+  <div style="display:grid;grid-template-columns:320px 1fr;gap:40px;margin-top:40px;align-items:start;">
+    <!-- Left: founder bio card -->
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:32px;text-align:center;">
+      <div style="width:120px;height:120px;border-radius:50%;background:var(--accent-glow);border:2px solid var(--accent);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:48px;color:var(--accent);">DZS</div>
+      <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--text);margin-bottom:6px;">Dalson Zacharia Samuel</div>
+      <div style="font-size:12px;color:var(--accent);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">Founder, IM Branding Inc.</div>
+      <div style="font-size:12px;color:var(--text3);font-style:italic;margin-bottom:16px;">(Delaware C-Corp)</div>
+      <div style="background:var(--accent-glow);border:1px solid var(--stat-border);border-radius:4px;padding:10px 16px;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:16px;">"One Person is a Big Market"</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.6;text-align:left;">Dalson spent 8 years in the business of monetizing human attention for studios and streaming platforms. He is now building the first platform that pays that attention back to the people who created it.</div>
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);font-size:11px;color:var(--accent);font-weight:700;letter-spacing:1px;">🌐 World Economic Forum Member</div>
+    </div>
+
+    <!-- Right: 3 skill cards + unlocks -->
+    <div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;">
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:20px 16px;border-top:3px solid var(--accent);">
+          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--text);margin-bottom:8px;">Brand & Marketing Architect</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.5;">Founded IM Branding — a research and marketing firm that helped brands purchase human engagement at scale. Mapped where value leaks in the attention economy.</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:20px 16px;border-top:3px solid var(--accent);">
+          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--text);margin-bottom:8px;">Content & Production Expert</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.5;">Co-line Producer across 12 productions, managing a $12M budget generating $90.5M box office revenue. Streaming partners: Netflix, Prime Video, Disney+, Sony Liv.</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:20px 16px;border-top:3px solid var(--accent);">
+          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--text);margin-bottom:8px;">Independent Business Consultant & Trade Advisor</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.5;">Advised businesses across international markets on commercial strategy and cross-border partnerships. GDCA, Ethical Hacking (Jetking), Oracle (Koenig) trained.</div>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:24px;">
+        <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:16px;">What It Unlocks for IM Connect</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:12px;align-items:flex-start;"><span style="color:var(--accent);font-weight:700;font-size:14px;flex-shrink:0;">→</span><div><span style="font-size:13px;font-weight:700;color:var(--text);">IM Films — pipeline before launch.</span><span style="font-size:12px;color:var(--text2);margin-left:6px;">Streaming relationships mean content exists day one. No competitor builds this without 8 years behind it.</span></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start;"><span style="color:var(--accent);font-weight:700;font-size:14px;flex-shrink:0;">→</span><div><span style="font-size:13px;font-weight:700;color:var(--text);">Merchant Network — warm, not cold.</span><span style="font-size:12px;color:var(--text2);margin-left:6px;">Trade advisory and production brand deals convert directly into merchant onboarding. First cohort in India and MENA are conversations, not prospects.</span></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start;"><span style="color:var(--accent);font-weight:700;font-size:14px;flex-shrink:0;">→</span><div><span style="font-size:13px;font-weight:700;color:var(--text);">Star Earnings — creators as partners.</span><span style="font-size:12px;color:var(--text2);margin-left:6px;">Recruited with referral share, not just exposure. Their audiences become our acquisition channel.</span></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start;"><span style="color:var(--accent);font-weight:700;font-size:14px;flex-shrink:0;">→</span><div><span style="font-size:13px;font-weight:700;color:var(--text);">Global B2B Credibility.</span><span style="font-size:12px;color:var(--text2);margin-left:6px;">Cross-border deal experience means Dalson walks into enterprise and government conversations with track record, not ambition.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <div class="quote-text">"We built a parallel world, gave it an economy, and created a currency that mints there and spends here in the real world."</div>
+    <div class="quote-author">Dalson Zacharia Samuel — Founder, IM Branding Inc.</div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="section">
+  <div class="section-tag">🤝 Team & Execution</div>
+  <h2 class="section-title">AI-Powered Digital<br><span>Workforce</span></h2>
+  <div class="section-divider"></div>
+  <p class="section-sub">A lean core team augmented by AI and strategic outsourcing partnerships enables rapid scaling at a fraction of traditional cost.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;">
+    <!-- Core Operations -->
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:28px 24px;border-left:3px solid #2a60b0;">
+      <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#6ab0ff;margin-bottom:16px;">🔷 Core Operations</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--border);"><span style="font-size:13px;font-weight:700;color:var(--text);">Sherin Mathew</span><span style="font-size:12px;color:var(--text2);">Chief AI Officer (AI Tech UK)</span></div>
+        <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--border);"><span style="font-size:13px;font-weight:700;color:var(--text);">Denil Samuel</span><span style="font-size:12px;color:var(--text2);">Product Manager</span></div>
+        <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--border);"><span style="font-size:13px;font-weight:700;color:var(--text);">Sara Motilal</span><span style="font-size:12px;color:var(--text2);">Compliance & Due-diligence</span></div>
+        <div style="display:flex;justify-content:space-between;"><span style="font-size:13px;font-weight:700;color:var(--text);">Jenny Mathew</span><span style="font-size:12px;color:var(--text2);">Admin & Operations</span></div>
+      </div>
+    </div>
+
+    <!-- AI & Digital Workforce -->
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:28px 24px;border-left:3px solid #7a3dbd;">
+      <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#b06aff;margin-bottom:16px;">🤖 AI & Digital Workforce</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border);"><span style="color:var(--accent);">→</span><span style="font-size:13px;color:var(--text2);">12 interconnected AI Nodes</span></div>
+        <div style="display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border);"><span style="color:var(--accent);">→</span><span style="font-size:13px;color:var(--text2);">Powered by Marblism AI & Sintra AI</span></div>
+        <div style="display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border);"><span style="color:var(--accent);">→</span><span style="font-size:13px;color:var(--text2);">Scalable automated labor force</span></div>
+        <div style="display:flex;gap:10px;align-items:center;"><span style="color:var(--accent);">→</span><span style="font-size:13px;color:var(--text2);">Augments team capabilities across all functions</span></div>
+      </div>
+    </div>
+
+    <!-- Technical Execution -->
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:28px 24px;border-left:3px solid var(--green);">
+      <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green2);margin-bottom:16px;">⚙️ Technical Execution</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--border);"><span style="font-size:13px;font-weight:700;color:var(--text);">Yash Dabi</span><span style="font-size:12px;color:var(--text2);">Chief Technology Officer</span></div>
+        <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--border);"><span style="font-size:13px;font-weight:700;color:var(--text);">Akshay Gupta</span><span style="font-size:12px;color:var(--text2);">Front-End Lead</span></div>
+        <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--border);"><span style="font-size:13px;font-weight:700;color:var(--text);">Satish Dishaye</span><span style="font-size:12px;color:var(--text2);">Back-End Lead</span></div>
+        <div style="font-size:12px;color:var(--accent);font-weight:600;">120+ Outsourced Developers available for full stack development</div>
+      </div>
+    </div>
+
+    <!-- Extended Workforce -->
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:28px 24px;border-left:3px solid #c9a84c;">
+      <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);margin-bottom:16px;">🌐 Extended Workforce (HTIC Global)</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border);"><span style="color:var(--accent);">→</span><span style="font-size:13px;color:var(--text2);">Sales & Marketing Powerhouse</span></div>
+        <div style="display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border);"><span style="color:var(--accent);">→</span><span style="font-size:13px;color:var(--text2);">Customer Support Infrastructure</span></div>
+        <div style="display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border);"><span style="color:var(--accent);">→</span><span style="font-size:13px;color:var(--text2);">HR Services & Talent Acquisition</span></div>
+        <div style="display:flex;gap:10px;align-items:center;"><span style="color:var(--accent);">→</span><span style="font-size:13px;color:var(--text2);">Accounting & Digital Marketing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- INVESTMENT -->
+<section id="invest" class="section">
+  <div class="section-tag">💰 Investment Opportunity</div>
+  <h2 class="section-title">Raising $500K–$1M<br><span>Pre-Seed Round</span></h2>
+  <div class="section-divider"></div>
+  <p class="section-sub">$10M Pre-Money Valuation. The platform only needs 0.185% of internet users OR 0.5% of world's businesses to reach $1B valuation. This is not a bet on disruption — it's a bet on arithmetic.</p>
+
+  <div class="invest-grid">
+    <div class="invest-left">
+      <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:16px;">Use of Funds</div>
+      <div class="use-of-funds">
+        <div class="fund-item">
+          <div class="fund-pct">40%</div>
+          <div class="fund-label">Marketing & User Acquisition</div>
+          <div class="fund-desc">Fueling the viral growth engine and global market penetration.</div>
+        </div>
+        <div class="fund-item">
+          <div class="fund-pct">25%</div>
+          <div class="fund-label">Tech Development</div>
+          <div class="fund-desc">Native 2.0 rebuild, AI integration, and platform scaling.</div>
+        </div>
+        <div class="fund-item">
+          <div class="fund-pct">25%</div>
+          <div class="fund-label">Operations & Team</div>
+          <div class="fund-desc">Scaling core team and building operational infrastructure.</div>
+        </div>
+        <div class="fund-item">
+          <div class="fund-pct">10%</div>
+          <div class="fund-label">Strategic Acquisitions</div>
+          <div class="fund-desc">Targeting acquisitions to accelerate ecosystem growth.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="invest-right">
+      <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:4px;">Value Creation</div>
+      <div class="milestone-card">
+        <div class="milestone-label">$20M Milestone</div>
+        <div class="milestone-value">~$1.8M return</div>
+      </div>
+      <div class="milestone-card">
+        <div class="milestone-label">$500M Year 2</div>
+        <div class="milestone-value">~$45M return</div>
+      </div>
+      <div class="milestone-card" style="border-color:var(--stat-border);background:var(--accent-glow);">
+        <div class="milestone-label" style="color:var(--accent);">$1B+ Unicorn</div>
+        <div class="milestone-value">~$91M return</div>
+      </div>
+      <div class="quote-block" style="margin:0;">
+        <div class="quote-text" style="font-size:14px;">→ 90x Return Potential</div>
+        <div class="quote-author" style="font-size:11px;margin-top:4px;color:var(--text2);text-transform:none;letter-spacing:0;font-weight:400;">Achievable with 10M user subscriptions or 2M business subscriptions. Two paths. Either is sufficient. Together, they are unstoppable.</div>
+        </div>
+</section>
+
+<!-- 6 MONTH MILESTONES -->
+<section id="milestones" class="section">
+  <div class="section-tag">🚀 6 Month Milestones</div>
+  <h2 class="section-title">Rebuild. Acquire.<br><span>Scale.</span></h2>
+  <div class="section-divider"></div>
+
+  <!-- Target Numbers -->
+  <div class="stats-grid" style="margin-bottom:40px;">
+    <div class="stat">
+      <span class="stat-num">150K</span>
+      <div class="stat-label">Target Users</div>
+    </div>
+    <div class="stat">
+      <span class="stat-num">15K</span>
+      <div class="stat-label">Target Merchants</div>
+    </div>
+    <div class="stat">
+      <span class="stat-num">$2.2M+</span>
+      <div class="stat-label">ARR Run-Rate</div>
+    </div>
+    <div class="stat">
+      <span class="stat-num">90x</span>
+      <div class="stat-label">Return Potential</div>
+    </div>
+  </div>
+
+  <!-- 3 Phase Timeline -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px;">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:28px 24px;border-top:3px solid #7a3dbd;position:relative;">
+      <div style="font-family:'Bebas Neue',cursive;font-size:13px;letter-spacing:2px;color:#b06aff;margin-bottom:8px;">MONTH 1–2</div>
+      <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--text);margin-bottom:12px;">Rebuild & Mobilize</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6;">Complete native rebuild & activation of a 100 intern team across 10 batches.</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:28px 24px;border-top:3px solid var(--green);position:relative;">
+      <div style="font-family:'Bebas Neue',cursive;font-size:13px;letter-spacing:2px;color:var(--green2);margin-bottom:8px;">MONTH 2–5</div>
+      <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--text);margin-bottom:12px;">Market Acquisition</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6;">Launching a 10x referral engine & onboarding 1,500+ merchant partners via B2B starter packs.</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:28px 24px;border-top:3px solid var(--accent);position:relative;">
+      <div style="font-family:'Bebas Neue',cursive;font-size:13px;letter-spacing:2px;color:var(--gold2);margin-bottom:8px;">MONTH 6</div>
+      <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--text);margin-bottom:12px;">Scaled Outcomes</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6;">Successful ecosystem launch & system stabilization of Native 2.0.</div>
+    </div>
+  </div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">IM CONNECT</span>
+  <div class="footer-tagline">The World in One Super App</div>
+  <div class="footer-links">
+    <a href="https://apps.apple.com/in/app/im-connect/id1442199656">App Store</a>
+    <a href="https://play.google.com/store/apps/details?id=co.uk.imbranding.imakeprofile">Google Play</a>
+    <a href="https://im-branding.com">IM Branding</a>
+    <a href="https://www.im-branding.com/imworld.html">IM World</a>
+  </div>
+  <div class="footer-contact">
+    Dalson Zacharia Samuel — Founder, IM Branding Inc. &nbsp;|&nbsp;
+    <a href="mailto:dalsonsamuel@imbranding.co.in">dalsonsamuel@imbranding.co.in</a> &nbsp;|&nbsp;
+    <a href="tel:+919380855525">+91-9380855525</a>
+  </div>
+</footer>
+
+<script>
+  // Theme toggle
+  function toggleTheme() {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('theme-label').textContent = isDark ? 'LIGHT' : 'DARK';
+    document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.section').forEach(section => {
+    observer.observe(section);
+  });
+
+  // Number counter animation
+  function animateCounter(el) {
+    const target = parseFloat(el.dataset.target);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const duration = 1500;
+    const start = performance.now();
+
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(eased * target);
+      el.textContent = prefix + current.toLocaleString() + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  // Trigger counters when stats section is visible
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('[data-target]').forEach(animateCounter);
+        statObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.stats-grid').forEach(el => statObserver.observe(el));
+</script>
+</body>
+</html>
